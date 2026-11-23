@@ -146,7 +146,7 @@
   // ---------- formulario de confirmación ----------
   const norm = s => String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim();
   const opciones = sel => `<option value="">Elegí el expositor…</option>` +
-    EXPO.map(x => `<option value="${esc(x.nombre)}" ${x.nombre === sel ? "selected" : ""}>${esc(x.nombre)}</option>`).join("");
+    EXPO.map(x => `<option value="${esc(x.nombre)}" ${x.nombre === sel ? "selected" : ""}>${esc(x.nombre)}${x.posicion ? " · N° " + esc(x.posicion) : ""}</option>`).join("");
 
   function formulario(c, d, sugerido, archivo, duplicado, aviso){
     c.querySelector(".estado").innerHTML = (d.monto ? `<b style="font-size:20px;color:#1d1d1b">${fmt(d.monto)}</b><br>` : "") +
@@ -207,7 +207,7 @@
       const x = EXPO.find(e => e.nombre === p.querySelector(".pExpo").value);
       let t = "";
       if (x){
-        t = `${x.stand || "Sin stand asignado"} · ${fmt(x.precio)} · pagó ${fmt(x.pagado)} · debe ${fmt(Math.max(0,x.saldo))}`;
+        t = `${x.posicion ? "N° " + esc(x.posicion) + " · " : ""}${x.stand || "Sin stand asignado"} · ${fmt(x.precio)} · pagó ${fmt(x.pagado)} · debe ${fmt(Math.max(0,x.saldo))}`;
         const otros = norm(x.titular) ? EXPO.filter(e => e.nombre !== x.nombre && norm(e.titular) === norm(x.titular)) : [];
         if (otros.length) t += `<div class="warn" style="color:#1d1d1b;font-weight:400">⚠️ ${esc(x.titular)} también tiene: <b>${otros.map(o => esc(o.nombre)).join(", ")}</b>. Revisá cuál pagó, o tocá “Dividir” si pagó los dos.</div>`;
       }
