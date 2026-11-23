@@ -207,7 +207,8 @@
       const x = EXPO.find(e => e.nombre === p.querySelector(".pExpo").value);
       let t = "";
       if (x){
-        t = `${x.posicion ? "N° " + esc(x.posicion) + " · " : ""}${x.stand || "Sin stand asignado"} · ${fmt(x.precio)} · pagó ${fmt(x.pagado)} · debe ${fmt(Math.max(0,x.saldo))}`;
+        t = `${x.posicion ? "N° " + esc(x.posicion) + " · " : ""}${x.stand || "Sin stand asignado"} · ${fmt(x.precio)} · pagó ${fmt(x.pagado)} · debe ${fmt(Math.max(0,x.saldo))}`
+          + `<br>Contrato: ${x.contrato === "Sí" ? "✅ firmado" : '<span style="color:var(--rojo)">✗ sin firmar</span>'}${x.mail ? " · " + esc(x.mail) : ""}`;
         const otros = norm(x.titular) ? EXPO.filter(e => e.nombre !== x.nombre && norm(e.titular) === norm(x.titular)) : [];
         if (otros.length) t += `<div class="warn" style="color:#1d1d1b;font-weight:400">⚠️ ${esc(x.titular)} también tiene: <b>${otros.map(o => esc(o.nombre)).join(", ")}</b>. Revisá cuál pagó, o tocá “Dividir” si pagó los dos.</div>`;
       }
